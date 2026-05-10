@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eco-Bricks — From Farm Waste to Sustainable Construction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+:root{
+  --g50:#EAF3DE;--g100:#C0DD97;--g200:#97C459;--g400:#639922;--g600:#3B6D11;--g800:#27500A;--g900:#173404;
+  --a50:#FAEEDA;--a100:#FAC775;--a200:#EF9F27;--a400:#BA7517;--a800:#633806;
+  --t50:#E1F5EE;--t100:#9FE1CB;--t600:#0F6E56;
+  --gr50:#F1EFE8;--gr100:#D3D1C7;--gr400:#888780;--gr600:#5F5E5A;
+  --white:#fff;--text:#1a1a18;--text2:#5a5a58;
+}
+html{font-size:16px}
+body{font-family:'DM Sans',sans-serif;background:#fff;color:var(--text);overflow-x:hidden}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:0.7}}
+@keyframes growBar{from{width:0}to{width:var(--w,100%)}}
+@keyframes spinCW{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes checkPop{0%{transform:scale(0) rotate(-20deg);opacity:0}65%{transform:scale(1.2) rotate(4deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes slideRight{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+@keyframes countNum{from{opacity:0;transform:scale(0.6)}to{opacity:1;transform:scale(1)}}
+@keyframes shimmerBg{0%,100%{opacity:0.055}50%{opacity:0.1}}
+@keyframes waveIn{from{clip-path:ellipse(0% 100% at 0% 50%)}to{clip-path:ellipse(150% 100% at 0% 50%)}}
+
+/* STICKY NAV */
+.nav{position:sticky;top:0;z-index:200;background:rgba(23,52,4,0.97);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:space-between;padding:12px 2rem;border-bottom:0.5px solid rgba(192,221,151,0.15)}
+.nav-brand{font-family:'Playfair Display',serif;font-style:italic;color:var(--a100);font-size:1.15rem;font-weight:700;letter-spacing:0.01em;cursor:pointer}
+.nav-brand span{font-style:normal;color:var(--g100);font-size:0.75rem;font-weight:300;font-family:'DM Sans',sans-serif;display:block;letter-spacing:0.05em;margin-top:-2px}
+.lang-bar{display:flex;gap:8px}
+.lang-btn{padding:5px 16px;border-radius:100px;font-size:12px;font-weight:500;cursor:pointer;border:0.5px solid rgba(192,221,151,0.3);background:transparent;color:var(--g100);font-family:'DM Sans',sans-serif;transition:all 0.2s;letter-spacing:0.03em}
+.lang-btn:hover{background:rgba(192,221,151,0.1)}
+.lang-btn.active{background:var(--g100);color:var(--g900);border-color:var(--g100)}
+
+/* HERO */
+.hero{background:var(--g900);min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5rem 2rem 5rem;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;pointer-events:none;opacity:1}
+.hero-grid line{stroke:rgba(151,196,89,0.07);stroke-width:0.8}
+.straw-el{position:absolute;pointer-events:none;font-size:28px;opacity:0;animation:floatY 5s ease-in-out infinite,fadeIn 0.8s forwards}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(192,221,151,0.1);color:var(--g100);border:0.5px solid rgba(192,221,151,0.25);font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;padding:7px 18px;border-radius:100px;margin-bottom:1.75rem;animation:fadeIn 0.8s 0.1s ease both}
+.bdot{width:7px;height:7px;border-radius:50%;background:var(--g200);display:inline-block;animation:pulseDot 2.2s ease infinite}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,8vw,5rem);font-weight:700;color:var(--g50);line-height:1.08;margin-bottom:0.5rem;animation:fadeUp 0.8s 0.2s ease both}
+.hero h1 em{font-style:italic;color:var(--a100)}
+.hero-slogan{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1rem,2.5vw,1.2rem);color:var(--g200);margin-bottom:2rem;animation:fadeUp 0.8s 0.35s ease both;letter-spacing:0.01em}
+.hero-slogan.ar{font-family:'Amiri',serif;font-style:normal;font-size:clamp(1.1rem,2.5vw,1.3rem);direction:rtl}
+.hero-desc{font-size:clamp(0.95rem,2vw,1.05rem);color:var(--g100);max-width:560px;margin:0 auto 3rem;line-height:1.75;font-weight:300;animation:fadeUp 0.8s 0.45s ease both}
+.hero-desc.ar{font-family:'Amiri',serif;font-size:clamp(1rem,2vw,1.15rem);direction:rtl}
+.hero-cta{display:inline-flex;align-items:center;gap:10px;background:var(--g200);color:var(--g900);padding:14px 32px;border-radius:100px;font-size:0.95rem;font-weight:500;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:all 0.22s;animation:fadeUp 0.8s 0.55s ease both;text-decoration:none}
+.hero-cta:hover{background:var(--a100);transform:translateY(-2px)}
+.cta-arrow{transition:transform 0.2s;font-size:1.1rem}
+.hero-cta:hover .cta-arrow{transform:translateX(4px)}
+
+.hero-stats{display:flex;justify-content:center;gap:0;flex-wrap:wrap;margin-top:4rem;animation:fadeUp 0.8s 0.65s ease both;border-top:0.5px solid rgba(192,221,151,0.15);padding-top:3rem;width:100%;max-width:700px}
+.hstat{text-align:center;padding:0 2.5rem;position:relative;cursor:default}
+.hstat+.hstat::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);height:40px;width:0.5px;background:rgba(192,221,151,0.2)}
+.snum{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:var(--a100);display:block;transition:transform 0.25s;animation:countNum 0.7s 1s ease both}
+.hstat:hover .snum{transform:scale(1.12) rotate(-2deg)}
+.slbl{font-size:11px;color:var(--g100);font-weight:300;letter-spacing:0.04em;max-width:110px;display:block;margin:4px auto 0;line-height:1.4}
+.slbl.ar{font-family:'Amiri',serif;font-size:12px;direction:rtl;max-width:120px;letter-spacing:0}
+
+/* PROGRESS BAR */
+.pbar{height:4px;background:var(--g800);overflow:hidden}
+.pfill{height:100%;background:linear-gradient(90deg,var(--g600),var(--g200));animation:growBar 1.4s 0.6s ease both}
+
+/* SECTIONS */
+.section{padding:5rem 2rem;max-width:860px;margin:0 auto}
+.section.wide{max-width:1000px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.on{opacity:1;transform:none}
+.sec-lbl{font-size:11px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--g600);margin-bottom:0.6rem;display:flex;align-items:center;gap:10px}
+.sec-lbl::after{content:'';flex:1;height:0.5px;background:var(--g100)}
+.sec-lbl.ar{font-family:'Amiri',serif;font-size:14px;direction:rtl;letter-spacing:0;text-transform:none;flex-direction:row-reverse}
+.sec-lbl.ar::after{display:none}.sec-lbl.ar::before{content:'';flex:1;height:0.5px;background:var(--g100)}
+.sec-ttl{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.4rem);font-weight:700;color:var(--text);margin-bottom:0.5rem;line-height:1.2}
+.sec-ttl.ar{font-family:'Amiri',serif;font-size:clamp(2rem,4vw,2.6rem);direction:rtl}
+.sec-sub{font-size:1rem;color:var(--text2);max-width:540px;line-height:1.7;margin-bottom:2.5rem;font-weight:300}
+.sec-sub.ar{font-family:'Amiri',serif;font-size:1.1rem;direction:rtl}
+
+/* HOW IT WORKS */
+.steps-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem}
+.scard{background:var(--gr50);border:0.5px solid var(--gr100);border-radius:16px;padding:1.75rem 1.25rem 1.5rem;text-align:center;transition:transform 0.28s,border-color 0.28s,box-shadow 0.28s;cursor:default;position:relative;overflow:hidden}
+.scard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent,var(--g200));transform:scaleX(0);transform-origin:left;transition:transform 0.3s}
+.scard:hover{transform:translateY(-6px);border-color:var(--accent,var(--g200));box-shadow:0 12px 32px rgba(39,80,10,0.08)}
+.scard:hover::after{transform:scaleX(1)}
+.scard:hover .sico{animation:floatY 1.6s ease infinite}
+.sico{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.1rem;font-size:22px;transition:transform 0.2s;border:0.5px solid transparent}
+.sico.g{background:var(--g50);border-color:var(--g100);--accent:var(--g200)}
+.sico.a{background:var(--a50);border-color:var(--a100);--accent:var(--a200)}
+.sico.t{background:var(--t50);border-color:var(--t100);--accent:var(--t600)}
+.step-num-badge{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--g800);color:var(--g50);font-size:11px;font-weight:500;margin-bottom:0.6rem}
+.scard h3{font-size:15px;font-weight:500;color:var(--text);margin-bottom:6px}
+.scard h3.ar{font-family:'Amiri',serif;font-size:17px;direction:rtl}
+.scard p{font-size:13px;color:var(--text2);line-height:1.6}
+.scard p.ar{font-family:'Amiri',serif;font-size:14px;direction:rtl;line-height:1.75}
+
+/* IMPACT STRIP */
+.impact{background:var(--g800);padding:4rem 2rem}
+.impact-inner{max-width:860px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2rem;text-align:center}
+.impact-item{cursor:default}
+.impact-num{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:700;color:var(--a100);display:block;transition:transform 0.2s}
+.impact-item:hover .impact-num{transform:scale(1.1)}
+.impact-lbl{font-size:13px;color:var(--g100);font-weight:300;display:block;margin-top:4px}
+.impact-lbl.ar{font-family:'Amiri',serif;font-size:14px;direction:rtl}
+
+/* DIVIDER */
+.dvd{height:0.5px;background:var(--gr100);max-width:860px;margin:0 auto}
+
+/* FORM SECTION */
+.form-sec{padding:5rem 2rem 6rem;max-width:860px;margin:0 auto}
+
+.rtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:2rem}
+.rtab{padding:9px 20px;border-radius:100px;font-size:13px;font-weight:400;cursor:pointer;border:0.5px solid var(--gr100);background:transparent;color:var(--text2);font-family:'DM Sans',sans-serif;transition:all 0.22s;position:relative}
+.rtab:hover{border-color:var(--g600);color:var(--g800);background:var(--g50)}
+.rtab.active{background:var(--g800);color:var(--g50);border-color:var(--g800);font-weight:500}
+.rtab.ar{font-family:'Amiri',serif;font-size:15px}
+
+/* INCENTIVE */
+.ibox{background:var(--a50);border-left:3px solid var(--a200);border-radius:0 12px 12px 0;padding:16px 20px;margin-bottom:2rem;display:flex;align-items:flex-start;gap:14px;animation:slideRight 0.4s ease both}
+.ibox.ar{border-left:none;border-right:3px solid var(--a200);border-radius:12px 0 0 12px;direction:rtl}
+.iico{width:40px;height:40px;border-radius:50%;background:var(--a100);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
+.icnt p{font-size:14px;line-height:1.65;color:var(--a800)}
+.icnt p.ar{font-family:'Amiri',serif;font-size:15px;direction:rtl;line-height:1.8}
+.icnt strong{font-weight:500}
+
+/* PROGRESS */
+.fprog{display:flex;gap:8px;margin-bottom:2rem;align-items:center}
+.fps{height:4px;border-radius:2px;flex:1;background:var(--gr100);transition:background 0.4s,width 0.4s}
+.fps.done{background:var(--g600)}
+.fps.act{background:var(--g200)}
+.fplbl{font-size:12px;color:var(--text2);white-space:nowrap;min-width:80px;text-align:right}
+.fplbl.ar{font-family:'Amiri',serif;font-size:13px;direction:rtl;text-align:left}
+
+/* FORM GRID */
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.ff{display:flex;flex-direction:column;gap:7px}
+.ff.full{grid-column:1/-1}
+.ff label{font-size:13px;font-weight:500;color:var(--text2)}
+.ff label.ar{font-family:'Amiri',serif;font-size:15px;direction:rtl}
+.req{color:var(--g600);margin-right:3px}
+.iw{position:relative}
+.iw input,.iw select,.iw textarea{
+  padding:11px 40px 11px 14px;border-radius:10px;
+  border:1px solid var(--gr100);
+  font-family:'DM Sans',sans-serif;font-size:14px;
+  color:var(--text);background:#fff;
+  outline:none;transition:border-color 0.2s,box-shadow 0.2s,background 0.2s;
+  width:100%;appearance:none;-webkit-appearance:none
+}
+.iw input:hover,.iw select:hover{border-color:var(--gr400)}
+.iw input:focus,.iw select:focus,.iw textarea:focus{border-color:var(--g600);box-shadow:0 0 0 3px rgba(59,109,17,0.12);background:#fafff7}
+.iw input.ok,.iw select.ok{border-color:var(--g400);background:#fafff7}
+.ck{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:14px;opacity:0;transition:opacity 0.25s;color:var(--g600);pointer-events:none;font-weight:500}
+.iw input.ok~.ck,.iw select.ok~.ck{opacity:1}
+.iw textarea{resize:vertical;min-height:110px;padding:12px 14px;line-height:1.6}
+.iw textarea.ok{border-color:var(--g400);background:#fafff7}
+.ccount{font-size:11px;color:var(--gr400);text-align:right;margin-top:3px;transition:color 0.2s}
+.field-hint{font-size:11px;color:var(--gr400);margin-top:2px}
+.field-hint.ar{font-family:'Amiri',serif;font-size:12px;direction:rtl}
+
+.fex{display:none}.fex.on{display:grid;animation:fadeUp 0.35s ease both}
+
+/* SUBMIT */
+.sbtn-wrap{margin-top:8px}
+.sbtn{width:100%;padding:16px;background:var(--g800);color:var(--g50);border:none;border-radius:12px;font-family:'Playfair Display',serif;font-size:1.1rem;font-style:italic;cursor:pointer;transition:background 0.2s,transform 0.12s;display:flex;align-items:center;justify-content:center;gap:12px;position:relative}
+.sbtn:hover{background:var(--g600)}
+.sbtn:active{transform:scale(0.99)}
+.sbtn.ar{font-family:'Amiri',serif;font-size:1.15rem;font-style:normal;direction:rtl}
+.sarr{transition:transform 0.22s;font-size:1.1rem}
+.sbtn:hover .sarr{transform:translateX(5px)}
+.sbtn.ar:hover .sarr{transform:translateX(-5px)}
+.spn{width:18px;height:18px;border:2px solid rgba(234,243,222,0.3);border-top-color:var(--g50);border-radius:50%;animation:spinCW 0.7s linear infinite;display:none;flex-shrink:0}
+.sbtn.ld .spn{display:block}
+.sbtn.ld .btxt,.sbtn.ld .sarr{opacity:0}
+.form-note{font-size:12px;color:var(--gr400);text-align:center;margin-top:1rem}
+.form-note.ar{font-family:'Amiri',serif;font-size:13px;direction:rtl}
+
+/* SUCCESS */
+.succ{display:none;text-align:center;padding:3.5rem 2rem;background:var(--g50);border:0.5px solid var(--g100);border-radius:16px;margin-top:1rem;animation:fadeUp 0.5s ease both}
+.suchk{width:64px;height:64px;border-radius:50%;background:var(--g800);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:26px;animation:checkPop 0.55s 0.1s ease both}
+.succ h3{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--g800);margin-bottom:0.5rem}
+.succ h3.ar{font-family:'Amiri',serif}
+.succ p{font-size:15px;color:var(--g600);line-height:1.65}
+.succ p.ar{font-family:'Amiri',serif;font-size:16px;direction:rtl}
+.succ-badge{display:inline-block;background:var(--g800);color:var(--g100);font-size:12px;padding:5px 18px;border-radius:100px;margin-top:1.25rem}
+
+/* FOOTER */
+.foot{background:var(--g900);text-align:center;padding:3rem 1.5rem 2.5rem}
+.foot-logo{font-family:'Playfair Display',serif;font-style:italic;color:var(--a100);font-size:1.5rem;font-weight:700;margin-bottom:0.5rem}
+.foot-logo.ar{font-style:normal;font-family:'Amiri',serif}
+.foot-slogan{font-size:13px;color:var(--g200);margin-bottom:1.5rem;font-weight:300;letter-spacing:0.03em}
+.foot-slogan.ar{font-family:'Amiri',serif;font-size:14px;direction:rtl}
+.foot-divider{height:0.5px;background:rgba(192,221,151,0.15);margin:0 auto 1.5rem;max-width:200px}
+.foot-copy{font-size:11px;color:var(--g600);font-weight:300;letter-spacing:0.04em}
+
+/* SCROLL TO TOP */
+.scroll-top{position:fixed;bottom:2rem;right:2rem;width:40px;height:40px;border-radius:50%;background:var(--g800);color:var(--g50);border:none;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s,transform 0.2s;z-index:100}
+.scroll-top.show{opacity:1}
+.scroll-top:hover{transform:translateY(-3px)}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  .fgrid{grid-template-columns:1fr}
+  .ff.full{grid-column:1}
+  .hero-stats{gap:0}
+  .hstat{padding:0 1.5rem}
+  .nav{padding:10px 1rem}
+  .section,.form-sec{padding:3.5rem 1.25rem}
+  .steps-wrap{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    Eco-Bricks
+    <span id="nb-en">From Farm Waste to Sustainable Construction</span>
+    <span id="nb-ar" style="display:none;font-family:'Amiri',serif">من مخلفات المزارع إلى البناء المستدام</span>
+  </div>
+  <div class="lang-bar">
+    <button class="lang-btn active" onclick="setLang('en',this)">English</button>
+    <button class="lang-btn" onclick="setLang('ar',this)">العربية</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <svg class="hero-grid" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs><pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0L0 0 0 60" fill="none" stroke="rgba(151,196,89,0.07)" stroke-width="0.8"/></pattern></defs>
+    <rect width="100%" height="100%" fill="url(#grid)"/>
+  </svg>
+
+  <div class="straw-el" style="left:6%;top:15%;animation-delay:0.5s;animation-duration:5s">🌾</div>
+  <div class="straw-el" style="right:8%;top:22%;animation-delay:1.5s;animation-duration:6s;font-size:22px">🌿</div>
+  <div class="straw-el" style="left:14%;bottom:20%;animation-delay:0.9s;animation-duration:4.5s;font-size:20px">🌱</div>
+  <div class="straw-el" style="right:15%;bottom:25%;animation-delay:2.2s;animation-duration:5.5s;font-size:24px">🧱</div>
+  <div class="straw-el" style="left:40%;top:8%;animation-delay:3s;animation-duration:7s;font-size:18px;opacity:0.1">🌾</div>
+
+  <div class="hero-badge"><span class="bdot"></span><span id="hbg-en">Sustainable Building · Egypt</span><span id="hbg-ar" style="display:none;font-family:'Amiri',serif">بناء مستدام · مصر</span></div>
+  <h1 id="ht-en">Eco-<em>Bricks</em></h1>
+  <h1 id="ht-ar" style="display:none;font-family:'Amiri',serif;direction:rtl">إيكو-<em style="color:var(--a100)">بريكس</em></h1>
+  <div class="hero-slogan" id="hsl-en">From Farm Waste to Sustainable Construction</div>
+  <div class="hero-slogan ar" id="hsl-ar" style="display:none">من مخلفات المزارع إلى البناء المستدام</div>
+  <p class="hero-desc" id="hd-en">Turning rice straw and agricultural waste into durable, affordable building materials — better for farmers, better for the environment, better for Egypt.</p>
+  <p class="hero-desc ar" id="hd-ar" style="display:none">تحويل قش الأرز والمخلفات الزراعية إلى مواد بناء متينة وبأسعار معقولة — أفضل للمزارعين وللبيئة ولمصر.</p>
+  <a class="hero-cta" href="#contact" id="hcta-en">Get Involved <span class="cta-arrow">→</span></a>
+  <a class="hero-cta" href="#contact" id="hcta-ar" style="display:none;font-family:'Amiri',serif;font-size:1rem">انضم إلينا <span class="cta-arrow">←</span></a>
+
+  <div class="hero-stats">
+    <div class="hstat"><span class="snum">60%</span><span class="slbl" id="hs1-en">Cost savings vs. traditional bricks</span><span class="slbl ar" id="hs1-ar" style="display:none">توفير في التكلفة</span></div>
+    <div class="hstat"><span class="snum">100%</span><span class="slbl" id="hs2-en">Farm waste reused</span><span class="slbl ar" id="hs2-ar" style="display:none">إعادة استخدام المخلفات</span></div>
+    <div class="hstat"><span class="snum">0</span><span class="slbl" id="hs3-en">Burning — zero pollution</span><span class="slbl ar" id="hs3-ar" style="display:none">حرق — تلوث صفري</span></div>
+  </div>
+</section>
+
+<div class="pbar"><div class="pfill"></div></div>
+
+<!-- HOW IT WORKS -->
+<div class="section reveal" id="how">
+  <div class="sec-lbl" id="hwl-en">How it works</div>
+  <div class="sec-lbl ar" id="hwl-ar" style="display:none">كيف يعمل</div>
+  <div class="sec-ttl" id="hwt-en">From harvest field to building site</div>
+  <div class="sec-ttl ar" id="hwt-ar" style="display:none">من حقل الحصاد إلى موقع البناء</div>
+  <p class="sec-sub" id="hwsub-en">A simple, low-tech process that benefits everyone in the chain — from the farmer who donates waste to the family that builds with it.</p>
+  <p class="sec-sub ar" id="hwsub-ar" style="display:none">عملية بسيطة تفيد الجميع — من المزارع الذي يتبرع بالمخلفات إلى العائلة التي تبني بها.</p>
+  <div class="steps-wrap">
+    <div class="scard reveal" style="--accent:var(--g200)">
+      <div class="sico g">🌾</div>
+      <div class="step-num-badge">1</div>
+      <h3 id="sc1h-en">Farmers contribute</h3>
+      <h3 class="ar" id="sc1h-ar" style="display:none">المزارعون يساهمون</h3>
+      <p id="sc1p-en">Rice straw and husks collected directly from farms after harvest — no burning, no waste, no hassle.</p>
+      <p class="ar" id="sc1p-ar" style="display:none">يُجمع قش الأرز والقشور من المزارع بعد الحصاد مباشرة — بلا حرق ولا مجهود.</p>
+    </div>
+    <div class="scard reveal" style="--accent:var(--a200)">
+      <div class="sico a">⚙️</div>
+      <div class="step-num-badge">2</div>
+      <h3 id="sc2h-en">We press &amp; bind</h3>
+      <h3 class="ar" id="sc2h-ar" style="display:none">نضغط ونربط</h3>
+      <p id="sc2p-en">Agricultural waste is compressed into durable, load-bearing eco-bricks using our affordable low-tech process.</p>
+      <p class="ar" id="sc2p-ar" style="display:none">يُضغط النفايات لتكوين طوب بيئي متين يتحمل الأحمال باستخدام عملية ميسورة التكلفة.</p>
+    </div>
+    <div class="scard reveal" style="--accent:var(--t600)">
+      <div class="sico t">🏗️</div>
+      <div class="step-num-badge">3</div>
+      <h3 id="sc3h-en">Builders use them</h3>
+      <h3 class="ar" id="sc3h-ar" style="display:none">المقاولون يستخدمونها</h3>
+      <p id="sc3p-en">Contractors and farmers get affordable, durable materials for storage rooms, animal shelters, and farm structures.</p>
+      <p class="ar" id="sc3p-ar" style="display:none">يحصل المقاولون والمزارعون على مواد ميسورة ومتينة لبناء المخازن والحظائر والمنشآت الزراعية.</p>
+    </div>
+  </div>
+</div>
+
+<!-- IMPACT STRIP -->
+<div class="impact reveal">
+  <div class="impact-inner">
+    <div class="impact-item"><span class="impact-num">🌾</span><span class="impact-lbl" id="imp1-en">Rice straw turned into value</span><span class="impact-lbl ar" id="imp1-ar" style="display:none">قش الأرز يتحول إلى قيمة</span></div>
+    <div class="impact-item"><span class="impact-num">💰</span><span class="impact-lbl" id="imp2-en">Cash back for farmers</span><span class="impact-lbl ar" id="imp2-ar" style="display:none">عائد مالي للمزارعين</span></div>
+    <div class="impact-item"><span class="impact-num">🌍</span><span class="impact-lbl" id="imp3-en">Zero-waste supply chain</span><span class="impact-lbl ar" id="imp3-ar" style="display:none">سلسلة إمداد بلا نفايات</span></div>
+    <div class="impact-item"><span class="impact-num">🏡</span><span class="impact-lbl" id="imp4-en">Affordable rural housing</span><span class="impact-lbl ar" id="imp4-ar" style="display:none">إسكان ريفي ميسور التكلفة</span></div>
+  </div>
+</div>
+
+<div class="dvd" style="margin-top:0"></div>
+
+<!-- CONTACT FORM -->
+<div class="form-sec reveal" id="contact">
+  <div class="sec-lbl" id="fl-en" style="color:var(--a400)">Get involved</div>
+  <div class="sec-lbl ar" id="fl-ar" style="display:none;color:var(--a400)">انضم إلينا</div>
+  <div class="sec-ttl" id="ft-en">Contact us</div>
+  <div class="sec-ttl ar" id="ft-ar" style="display:none">تواصل معنا</div>
+  <p class="sec-sub" id="fsub-en">Whether you're a farmer with waste to contribute, a builder needing materials, or an organization looking to partner — we'd love to hear from you.</p>
+  <p class="sec-sub ar" id="fsub-ar" style="display:none">سواء كنت مزارعاً لديه مخلفات للمساهمة أو مقاولاً يحتاج مواد أو منظمة تبحث عن شراكة — نسعد بالتواصل معك.</p>
+
+  <div class="rtabs" id="rtabs">
+    <button class="rtab active" onclick="setRole('farmer',this)" id="tb1">🌾 I am a Farmer</button>
+    <button class="rtab" onclick="setRole('contractor',this)" id="tb2">🏗️ Construction Company</button>
+    <button class="rtab" onclick="setRole('ngo',this)" id="tb3">🤝 NGO / Organization</button>
+    <button class="rtab" onclick="setRole('other',this)" id="tb4">✉️ Other</button>
+  </div>
+
+  <div class="ibox" id="ibox">
+    <div class="iico">🌿</div>
+    <div class="icnt">
+      <p id="ic-en"><strong>Farmer incentive:</strong> Contribute your rice straw or agricultural waste and receive a <strong>cash payment per ton collected</strong>, plus priority access to discounted eco-bricks for your own farm repairs. No transportation needed — we collect directly from your farm.</p>
+      <p class="ar" id="ic-ar" style="display:none"><strong>حافز المزارع:</strong> تبرع بقش الأرز أو مخلفاتك الزراعية واحصل على <strong>دفعة نقدية لكل طن يُجمع</strong>، بالإضافة إلى أسعار مخفضة على الطوب البيئي. لا حاجة للنقل — نجمع من مزرعتك مباشرة.</p>
+    </div>
+  </div>
+
+  <div class="fprog">
+    <div class="fps act" id="fp1"></div>
+    <div class="fps" id="fp2"></div>
+    <div class="fps" id="fp3"></div>
+    <span class="fplbl" id="fplb-en">0 of 5 done</span>
+    <span class="fplbl ar" id="fplb-ar" style="display:none;font-family:'Amiri',serif">٠ من ٥</span>
+  </div>
+
+  <form id="cform" onsubmit="doSubmit(event)" novalidate>
+    <div class="fgrid">
+      <div class="ff">
+        <label id="l1-en"><span class="req">*</span> Full name</label>
+        <label class="ar" id="l1-ar" style="display:none"><span class="req">*</span> الاسم الكامل</label>
+        <div class="iw">
+          <input type="text" id="fname" placeholder="Ahmed Hassan" oninput="chk(this)" required>
+          <span class="ck">✓</span>
+        </div>
+      </div>
+      <div class="ff">
+        <label id="l2-en"><span class="req">*</span> Phone number</label>
+        <label class="ar" id="l2-ar" style="display:none"><span class="req">*</span> رقم الهاتف</label>
+        <div class="iw">
+          <input type="tel" id="fphone" placeholder="+20 10 0000 0000" oninput="chk(this)" required>
+          <span class="ck">✓</span>
+        </div>
+      </div>
+      <div class="ff">
+        <label id="l3-en"><span class="req">*</span> Email address</label>
+        <label class="ar" id="l3-ar" style="display:none"><span class="req">*</span> البريد الإلكتروني</label>
+        <div class="iw">
+          <input type="email" id="femail" placeholder="you@example.com" oninput="chk(this)" required>
+          <span class="ck">✓</span>
+        </div>
+      </div>
+      <div class="ff">
+        <label id="l4-en"><span class="req">*</span> Region / Governorate</label>
+        <label class="ar" id="l4-ar" style="display:none"><span class="req">*</span> المحافظة</label>
+        <div class="iw">
+          <select id="freg" onchange="chk(this)" required>
+            <option value="" disabled selected id="rgph">Select your region</option>
+            <option>Kafr El-Sheikh</option>
+            <option>Dakahlia</option>
+            <option>Beheira</option>
+            <option>Gharbia</option>
+            <option>Monufia</option>
+            <option>Sharqia</option>
+            <option>Ismailia</option>
+            <option>Other North Egypt</option>
+            <option>Other</option>
+          </select>
+          <span class="ck">✓</span>
+        </div>
+      </div>
+      <div class="ff fex" id="fe1">
+        <label id="l5-en">Farm size (feddans)</label>
+        <label class="ar" id="l5-ar" style="display:none;font-family:'Amiri',serif">حجم المزرعة (فدان)</label>
+        <div class="iw"><input type="number" id="fsize" placeholder="e.g. 5" min="0" step="0.5"></div>
+        <div class="field-hint" id="fh1-en">Approximate is fine</div>
+        <div class="field-hint ar" id="fh1-ar" style="display:none;font-family:'Amiri',serif">تقريبي مقبول</div>
+      </div>
+      <div class="ff fex" id="fe2">
+        <label id="l6-en">Waste per season (tons)</label>
+        <label class="ar" id="l6-ar" style="display:none;font-family:'Amiri',serif">المخلفات بالموسم (طن)</label>
+        <div class="iw"><input type="number" id="fwaste" placeholder="e.g. 2" min="0" step="0.5"></div>
+        <div class="field-hint" id="fh2-en">Rice straw, husks, etc.</div>
+        <div class="field-hint ar" id="fh2-ar" style="display:none;font-family:'Amiri',serif">قش أرز وقشور وغيرها</div>
+      </div>
+      <div class="ff full">
+        <label id="l7-en"><span class="req">*</span> Your request or message</label>
+        <label class="ar" id="l7-ar" style="display:none"><span class="req">*</span> طلبك أو رسالتك</label>
+        <div class="iw">
+          <textarea id="fmsg" placeholder="Describe what you need or how you'd like to get involved..." oninput="cntch(this)" required></textarea>
+        </div>
+        <div class="ccount" id="cc">0 / 500</div>
+      </div>
+    </div>
+    <div class="sbtn-wrap">
+      <button type="submit" class="sbtn" id="sbtn">
+        <div class="spn"></div>
+        <span class="btxt" id="sb-en">Send my request</span>
+        <span class="btxt ar" id="sb-ar" style="display:none;font-family:'Amiri',serif">أرسل طلبي</span>
+        <span class="sarr">→</span>
+      </button>
+      <p class="form-note" id="fn-en">We'll respond within 2 business days · Your info is kept private</p>
+      <p class="form-note ar" id="fn-ar" style="display:none;font-family:'Amiri',serif">سنرد خلال يومي عمل · معلوماتك تبقى خاصة</p>
+    </div>
+  </form>
+
+  <div class="succ" id="succ">
+    <div class="suchk">✓</div>
+    <h3 id="sh-en">Thank you for reaching out!</h3>
+    <h3 class="ar" id="sh-ar" style="display:none">شكراً لتواصلك معنا!</h3>
+    <p id="sp-en">We've received your request and our team will contact you within 2 business days.</p>
+    <p class="ar" id="sp-ar" style="display:none">تلقينا طلبك وسيتواصل معك فريقنا خلال يومي عمل.</p>
+    <div class="succ-badge" id="sucbdg-en">🌿 Together we build a greener Egypt</div>
+    <div class="succ-badge" id="sucbdg-ar" style="display:none;font-family:'Amiri',serif">🌿 معاً نبني مصر أكثر خضرة</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="foot-logo" id="flogo-en">Eco-Bricks</div>
+  <div class="foot-logo ar" id="flogo-ar" style="display:none;font-family:'Amiri',serif">إيكو-بريكس</div>
+  <div class="foot-slogan" id="fsl-en">From Farm Waste to Sustainable Construction</div>
+  <div class="foot-slogan ar" id="fsl-ar" style="display:none;font-family:'Amiri',serif">من مخلفات المزارع إلى البناء المستدام</div>
+  <div class="foot-divider"></div>
+  <div class="foot-copy">© 2025 Eco-Bricks · Egypt</div>
+</footer>
+
+<button class="scroll-top" id="scTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+var lang='en', role='farmer';
+var enIds=['nb-en','hbg-en','ht-en','hsl-en','hd-en','hcta-en','hs1-en','hs2-en','hs3-en','hwl-en','hwt-en','hwsub-en','sc1h-en','sc1p-en','sc2h-en','sc2p-en','sc3h-en','sc3p-en','imp1-en','imp2-en','imp3-en','imp4-en','fl-en','ft-en','fsub-en','ic-en','l1-en','l2-en','l3-en','l4-en','l5-en','l6-en','l7-en','fh1-en','fh2-en','sb-en','sh-en','sp-en','sucbdg-en','flogo-en','fsl-en','fplb-en','fn-en'];
+var arIds=['nb-ar','hbg-ar','ht-ar','hsl-ar','hd-ar','hcta-ar','hs1-ar','hs2-ar','hs3-ar','hwl-ar','hwt-ar','hwsub-ar','sc1h-ar','sc1p-ar','sc2h-ar','sc2p-ar','sc3h-ar','sc3p-ar','imp1-ar','imp2-ar','imp3-ar','imp4-ar','fl-ar','ft-ar','fsub-ar','ic-ar','l1-ar','l2-ar','l3-ar','l4-ar','l5-ar','l6-ar','l7-ar','fh1-ar','fh2-ar','sb-ar','sh-ar','sp-ar','sucbdg-ar','flogo-ar','fsl-ar','fplb-ar','fn-ar'];
+var pEn={farmer:'Describe what you need — building help, waste pickup, or both...',contractor:'e.g. I need 2,000 eco-bricks for animal shelter construction in Kafr El-Sheikh...',ngo:'e.g. We work with rural communities and would like to explore a distribution partnership...',other:"Tell us how you'd like to get involved or what you need..."};
+var pAr={farmer:'صف ما تحتاجه — مساعدة في البناء أو جمع المخلفات أو كليهما...',contractor:'مثال: أحتاج ألفي طوبة بيئية لبناء حظيرة في كفر الشيخ...',ngo:'مثال: نود استكشاف شراكة توزيع مع مجتمعات ريفية...',other:'أخبرنا كيف تريد المشاركة أو ما الذي تحتاجه...'};
+var tbEn={farmer:'🌾 I am a Farmer',contractor:'🏗️ Construction Company',ngo:'🤝 NGO / Organization',other:'✉️ Other'};
+var tbAr={farmer:'🌾 أنا مزارع',contractor:'🏗️ شركة مقاولات',ngo:'🤝 منظمة / جهة',other:'✉️ أخرى'};
+
+function setLang(l,btn){
+  lang=l;
+  document.querySelectorAll('.lang-btn').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+  enIds.forEach(function(id){var e=document.getElementById(id);if(e)e.style.display=''});
+  arIds.forEach(function(id){var e=document.getElementById(id);if(e)e.style.display='none'});
+  if(l==='ar'){
+    enIds.forEach(function(id){var e=document.getElementById(id);if(e)e.style.display='none'});
+    arIds.forEach(function(id){var e=document.getElementById(id);if(e)e.style.display=''});
+    document.getElementById('sbtn').classList.add('ar');
+    document.getElementById('rgph').textContent='اختر المحافظة';
+    document.getElementById('rtabs').style.direction='rtl';
+    document.querySelectorAll('.rtab').forEach(function(t){t.classList.add('ar')});
+    document.getElementById('tb1').textContent=tbAr.farmer;
+    document.getElementById('tb2').textContent=tbAr.contractor;
+    document.getElementById('tb3').textContent=tbAr.ngo;
+    document.getElementById('tb4').textContent=tbAr.other;
+    document.getElementById('fmsg').placeholder=pAr[role];
+    document.getElementById('ibox').classList.add('ar');
+  }else{
+    document.getElementById('sbtn').classList.remove('ar');
+    document.getElementById('rgph').textContent='Select your region';
+    document.getElementById('rtabs').style.direction='';
+    document.querySelectorAll('.rtab').forEach(function(t){t.classList.remove('ar')});
+    document.getElementById('tb1').textContent=tbEn.farmer;
+    document.getElementById('tb2').textContent=tbEn.contractor;
+    document.getElementById('tb3').textContent=tbEn.ngo;
+    document.getElementById('tb4').textContent=tbEn.other;
+    document.getElementById('fmsg').placeholder=pEn[role];
+    document.getElementById('ibox').classList.remove('ar');
+  }
+  upInc();
+}
+
+function setRole(r,btn){
+  role=r;
+  document.querySelectorAll('.rtab').forEach(function(t){t.classList.remove('active')});
+  btn.classList.add('active');
+  var f1=document.getElementById('fe1'),f2=document.getElementById('fe2');
+  r==='farmer'?(f1.classList.add('on'),f2.classList.add('on')):(f1.classList.remove('on'),f2.classList.remove('on'));
+  document.getElementById('fmsg').placeholder=lang==='ar'?pAr[r]:pEn[r];
+  upInc();
+}
+
+function upInc(){
+  var b=document.getElementById('ibox');
+  b.style.display=role==='farmer'?'flex':'none';
+  if(role==='farmer'){
+    document.getElementById('ic-en').style.display=lang==='ar'?'none':'';
+    document.getElementById('ic-ar').style.display=lang==='ar'?'':'none';
+  }
+}
+
+function chk(el){
+  var ok=el.type==='email'?(el.value.includes('@')&&el.value.includes('.')):el.tagName==='SELECT'?el.value!=='':el.value.trim().length>1;
+  ok?el.classList.add('ok'):el.classList.remove('ok');
+  upProg();
+}
+
+function cntch(el){
+  var raw=el.value.length,len=Math.min(raw,500);
+  var cc=document.getElementById('cc');
+  if(cc){cc.textContent=len+' / 500';cc.style.color=len>450?'#BA7517':'var(--gr400)'}
+  len>10?el.classList.add('ok'):el.classList.remove('ok');
+  upProg();
+}
+
+function upProg(){
+  var ids=['fname','fphone','femail','freg','fmsg'];
+  var done=ids.filter(function(id){var e=document.getElementById(id);return e&&e.classList.contains('ok')}).length;
+  var s1=document.getElementById('fp1'),s2=document.getElementById('fp2'),s3=document.getElementById('fp3');
+  [s1,s2,s3].forEach(function(s){s.classList.remove('done','act')});
+  if(done>=5){s1.classList.add('done');s2.classList.add('done');s3.classList.add('done')}
+  else if(done>=3){s1.classList.add('done');s2.classList.add('done');s3.classList.add('act')}
+  else if(done>=1){s1.classList.add('done');s2.classList.add('act')}
+  else{s1.classList.add('act')}
+  var lblEn=['0 of 5 done','1–2 of 5 done','3–4 of 5 done','3–4 of 5 done','4 of 5 done','Ready to send!'];
+  var lblAr=['٠ من ٥','١–٢ من ٥','٣–٤ من ٥','٣–٤ من ٥','٤ من ٥','جاهز للإرسال!'];
+  var en=document.getElementById('fplb-en'),ar=document.getElementById('fplb-ar');
+  if(en)en.textContent=lblEn[Math.min(done,5)];
+  if(ar)ar.textContent=lblAr[Math.min(done,5)];
+}
+
+function doSubmit(e){
+  e.preventDefault();
+  var btn=document.getElementById('sbtn');
+  btn.classList.add('ld');
+  setTimeout(function(){
+    btn.classList.remove('ld');
+    document.getElementById('cform').style.display='none';
+    var s=document.getElementById('succ');
+    s.style.display='block';
+    if(lang==='ar'){
+      ['sh-en','sp-en','sucbdg-en'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none'});
+      ['sh-ar','sp-ar','sucbdg-ar'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display=''});
+    }
+    s.scrollIntoView({behavior:'smooth',block:'center'});
+  },1600);
+}
+
+document.querySelectorAll('.reveal').forEach(function(el){
+  var ob=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('on');ob.unobserve(en.target)}
+    });
+  },{threshold:0.1});
+  ob.observe(el);
+});
+
+window.addEventListener('scroll',function(){
+  var st=document.getElementById('scTop');
+  window.scrollY>400?st.classList.add('show'):st.classList.remove('show');
+});
+
+document.getElementById('fe1').classList.add('on');
+document.getElementById('fe2').classList.add('on');
+</script>
+</body>
+</html>
